@@ -83,3 +83,53 @@ button{font:inherit;cursor:pointer}
 .appointment-modal-card .big-button{width:100%;margin-top:9px}
 @keyframes appointment-pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.appointment-modal-card{animation:none}}
+
+
+/* Fixed-screen app layout: prevent page and screen scrolling */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  height: 100dvh;
+  min-height: 0;
+  position: fixed;
+  inset: 0;
+}
+#app {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.screen {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.screen.active {
+  min-height: 0;
+  overflow: hidden;
+}
+.camera-frame {
+  max-height: 48svh;
+  flex: 0 1 auto;
+}
+.linda-treatment {
+  max-height: min(28svh, 245px);
+  flex: 0 1 auto;
+}
+@media (max-height: 720px) {
+  .screen { padding-top: 8px; padding-bottom: 8px; }
+  .screen-header { margin-bottom: 10px; }
+  .scan-status { margin-top: 10px; }
+  .result-icon { width: 72px; height: 72px; font-size: 54px; margin: 4px auto 10px; }
+  .linda-card { margin-top: 8px; padding: 12px; }
+  .linda-treatment { max-height: 22svh; }
+  .big-button { min-height: 58px; padding: 12px; }
+}
