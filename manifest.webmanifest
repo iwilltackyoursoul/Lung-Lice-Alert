@@ -1,7 +1,7 @@
 {
   "name": "Lung Lice Alert",
   "short_name": "Lung Lice",
-  "description": "A fictional interactive experience from Linda's Lung Lice Removal Services Unlimited.",
+  "description": "Linda's Lung Lice Removal Services.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

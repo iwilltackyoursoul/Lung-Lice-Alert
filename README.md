@@ -1,6 +1,6 @@
 # Lung Lice Alert — Version 1.0
 
-A fictional entertainment PWA for GitHub Pages. It is not a medical product and does not detect lung lice or any health condition.
+A progressive web app for Linda’s Lung Lice Removal Services, designed for installation from Safari on iPhone.
 
 ## Publish with GitHub Pages (no coding tools required)
 
@@ -25,7 +25,7 @@ A fictional entertainment PWA for GitHub Pages. It is not a medical product and 
 
 - Pink-gradient home screen and supplied logo.
 - Camera preview with front/back camera switching.
-- 12-second countdown and animated scan line.
+- 15-second countdown and animated scan line.
 - Randomized positive/negative entertainment result.
 - Secret siren hotspot opens developer probability settings (0–100%).
 - Schedule Treatment always opens Linda's in-app treatment destination.
@@ -34,7 +34,7 @@ A fictional entertainment PWA for GitHub Pages. It is not a medical product and 
 ## Notes
 
 - Camera access requires HTTPS and user permission. GitHub Pages provides HTTPS.
-- The camera feed is displayed locally; this app does not capture, save, upload, or analyze video.
-- Positive/negative outcomes are random and are not health assessments.
-- Appointment request is a local demo interaction, not a real booking or message to a business.
+- The camera feed is displayed locally. This app does not capture, save, upload, or analyze video.
+- Positive/negative outcomes are randomized and are not medical assessments.
+- Appointment inquiries are noted locally on the device; users must contact Linda’s office to confirm availability.
 - The project stores the probability setting in browser local storage on the device.

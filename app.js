@@ -3,7 +3,8 @@ const screens = [...document.querySelectorAll(".screen")];
 let stream = null;
 let facingMode = "user";
 let scanTimer = null;
-let secondsLeft = 12;
+const SCAN_DURATION = 15;
+let secondsLeft = SCAN_DURATION;
 let probability = Number(localStorage.getItem("lla-probability") ?? 50);
 
 function showScreen(id) {
@@ -34,7 +35,7 @@ async function startCamera() {
     $("scan-overlay").hidden = false;
     $("begin-countdown").disabled = false;
     $("scan-status-title").textContent = "Camera ready";
-    $("scan-status-copy").textContent = "Press Begin when you're ready for the 12-second fictional scan.";
+    $("scan-status-copy").textContent = "Press Begin when you're ready for the 15-second scan.";
   } catch (err) {
     $("camera-placeholder").hidden = false;
     $("camera-placeholder").querySelector("strong").textContent = "Camera permission needed";
@@ -44,8 +45,8 @@ async function startCamera() {
   }
 }
 function openScanner() {
-  secondsLeft = 12;
-  $("countdown").textContent = "12";
+  secondsLeft = SCAN_DURATION;
+  $("countdown").textContent = String(SCAN_DURATION);
   $("progress-fill").style.width = "0%";
   $("begin-countdown").disabled = true;
   $("scan-status-title").textContent = "Connecting to camera";
@@ -59,16 +60,16 @@ function openScanner() {
 }
 function beginScan() {
   if (!stream) return;
-  secondsLeft = 12;
+  secondsLeft = SCAN_DURATION;
   $("begin-countdown").disabled = true;
   $("scan-status-title").textContent = "Scanning in progress";
-  $("scan-status-copy").textContent = "Please wait while the fictional scan completes.";
+  $("scan-status-copy").textContent = "Please wait while your scan completes.";
   $("countdown").textContent = secondsLeft;
   $("progress-fill").style.width = "0%";
   scanTimer = setInterval(() => {
     secondsLeft--;
     $("countdown").textContent = secondsLeft;
-    $("progress-fill").style.width = ((12 - secondsLeft) / 12 * 100) + "%";
+    $("progress-fill").style.width = ((SCAN_DURATION - secondsLeft) / SCAN_DURATION * 100) + "%";
     if (secondsLeft <= 0) {
       clearInterval(scanTimer); scanTimer = null;
       const flagged = Math.random() * 100 < probability;
@@ -103,7 +104,7 @@ $("save-settings").addEventListener("click", () => {
   $("saved-message").textContent = `Saved! Positive flag probability is now ${probability}%.`;
 });
 $("appointment-request").addEventListener("click", () => {
-  $("appointment-feedback").textContent = "Appointment request noted in this demo. Linda is expecting you!";
+  $("appointment-feedback").textContent = "Your appointment inquiry has been noted on this device. Please contact Linda’s office to confirm availability.";
 });
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));

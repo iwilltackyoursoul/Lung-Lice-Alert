@@ -1,4 +1,4 @@
-const CACHE = "lung-lice-alert-v1";
+const CACHE = "lung-lice-alert-v2";
 const FILES = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/logo.png","./assets/linda-store.png","./assets/linda-treatment.png","./assets/linda-portrait.png","./assets/icon-192.png","./assets/icon-512.png"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));

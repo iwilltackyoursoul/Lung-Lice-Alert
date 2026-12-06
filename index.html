@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lung Lice Alert">
-  <meta name="description" content="Lung Lice Alert — a fictional interactive experience from Linda's Lung Lice Removal Services Unlimited.">
+  <meta name="description" content="Lung Lice Alert — Linda's Lung Lice Removal Services.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="icon" href="./assets/icon-192.png">
@@ -26,7 +26,7 @@
         <button class="big-button scan-button" id="start-scan">Start Scanning</button>
         <button class="big-button treatment-button" id="schedule-home">Schedule Treatment</button>
       </div>
-      <p class="disclaimer">Lung Lice Alert is owned and operated by Linda's Lung Lice Removal Services Unlimited. This is a fictional entertainment experience. Scans are randomized and do not detect lung lice or any medical condition. Do not use results to make health decisions.</p>
+      <p class="disclaimer">Owned and operated by Linda’s Lung Lice Removal Services Unlimited.</p>
       <p class="version">VERSION 1.0.0</p>
     </section>
 
@@ -43,7 +43,7 @@
         <div class="camera-placeholder" id="camera-placeholder">
           <div class="camera-symbol">◉</div>
           <strong>Camera access required</strong>
-          <span>Allow camera access to begin your fictional scan.</span>
+          <span>Allow camera access to begin scanning.</span>
           <button class="small-button" id="enable-camera">Enable Camera</button>
         </div>
         <div class="scan-overlay" id="scan-overlay" hidden>
@@ -51,19 +51,19 @@
           <span class="live-pill"><i></i> LIVE</span>
           <span class="scan-corner top-left"></span><span class="scan-corner top-right"></span>
           <span class="scan-corner bottom-left"></span><span class="scan-corner bottom-right"></span>
-          <span class="camera-label">LLA • FICTIONAL SCAN</span>
+          <span class="camera-label">LLA • LIVE SCAN</span>
         </div>
         <button class="flip-button" id="flip-camera" aria-label="Switch camera" title="Switch front/back camera">↻</button>
       </div>
       <div class="scan-status">
-        <div class="countdown" id="countdown">12</div>
+        <div class="countdown" id="countdown">15</div>
         <div class="scan-copy">
           <strong id="scan-status-title">Ready to scan</strong>
-          <span id="scan-status-copy">Your 12-second scan will begin when the camera is ready.</span>
+          <span id="scan-status-copy">Your 15-second scan will begin when the camera is ready.</span>
         </div>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      <button class="big-button scan-button" id="begin-countdown" disabled>Begin 12-Second Scan</button>
+      <button class="big-button scan-button" id="begin-countdown" disabled>Begin 15-Second Scan</button>
       <p class="small-disclaimer">The camera feed is used only for the live preview. No image recognition or medical analysis takes place.</p>
     </section>
 
@@ -71,8 +71,8 @@
       <div class="result-icon">!</div>
       <p class="eyebrow">LUNG LICE ALERT • SCAN RESULT</p>
       <h2 id="alert-title">POSSIBLE EXPOSURE DETECTED</h2>
-      <p class="result-message">The fictional scan has flagged you. There is a high possibility of lung lice exposure according to this randomized simulation.</p>
-      <div class="result-note">This result was randomly generated. It is not a diagnosis, test result, or evidence of exposure.</div>
+      <p class="result-message">Your scan has flagged a possible lung lice exposure. Schedule a treatment consultation with Linda’s Lung Lice Removal Services.</p>
+      <div class="result-note">Scan results are randomly generated and are not a medical diagnosis.</div>
       <button class="big-button treatment-button" id="schedule-alert">Schedule Treatment</button>
       <button class="text-button" data-go="home-screen">Return to home</button>
     </section>
@@ -82,7 +82,7 @@
       <p class="eyebrow">LUNG LICE ALERT • SCAN RESULT</p>
       <h2 id="clear-title">NO ALERT GENERATED</h2>
       <p class="result-message">Your randomized scan did not flag you this time.</p>
-      <div class="result-note">This is not a medical all-clear. The app does not detect lung lice or assess your health.</div>
+      <div class="result-note">A clear result does not rule out exposure. Scan results are randomly generated and are not a medical assessment.</div>
       <button class="big-button scan-button" id="scan-again">Scan Again</button>
       <button class="big-button treatment-button" id="schedule-clear">Schedule Treatment</button>
       <button class="text-button" data-go="home-screen">Return to home</button>
@@ -98,8 +98,8 @@
         <p class="eyebrow">YOUR APPOINTMENT DESTINATION</p>
         <h2 id="linda-title">Linda Lice Lung</h2>
         <p class="linda-subtitle">Owner &amp; Operator • Linda's Lung Lice Removal Services</p>
-        <p>Welcome! Linda is ready to receive your appointment request. This is a fictional destination within the Lung Lice Alert experience.</p>
-        <img class="linda-treatment" src="./assets/linda-treatment.png" alt="Linda demonstrating her fictional lung lice removal service">
+        <p>Welcome! Linda and her team are ready to assist with your treatment inquiry.</p>
+        <img class="linda-treatment" src="./assets/linda-treatment.png" alt="Linda demonstrating her lung lice removal service">
         <button class="big-button scan-button" id="appointment-request">Request an Appointment</button>
         <p class="appointment-feedback" id="appointment-feedback" aria-live="polite"></p>
         <button class="text-button" data-go="home-screen">Back to main screen</button>
@@ -117,7 +117,7 @@
         <div class="probability-value"><span id="probability-value">50</span><span>%</span></div>
         <input type="range" id="probability-slider" min="0" max="100" step="5" value="50">
         <div class="range-labels"><span>0% • Never</span><span>100% • Always</span></div>
-        <p class="settings-description">Controls the chance that a completed fictional scan displays the positive alert screen. Default: 50%.</p>
+        <p class="settings-description">Controls the chance that a completed scan displays the positive alert screen. Default: 50%.</p>
         <button class="big-button scan-button" id="save-settings">Save Settings</button>
         <p class="saved-message" id="saved-message" aria-live="polite"></p>
       </div>
