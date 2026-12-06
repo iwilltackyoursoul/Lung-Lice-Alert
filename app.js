@@ -103,8 +103,21 @@ $("save-settings").addEventListener("click", () => {
   localStorage.setItem("lla-probability", String(probability));
   $("saved-message").textContent = `Saved! Positive flag probability is now ${probability}%.`;
 });
+const appointmentModal = $("appointment-modal");
+const closeAppointmentModal = () => {
+  appointmentModal.hidden = true;
+  $("appointment-request").focus();
+};
 $("appointment-request").addEventListener("click", () => {
-  $("appointment-feedback").textContent = "Your appointment inquiry has been noted on this device. Please contact Linda’s office to confirm availability.";
+  appointmentModal.hidden = false;
+  $("appointment-modal-close").focus();
+});
+$("appointment-modal-close").addEventListener("click", closeAppointmentModal);
+appointmentModal.addEventListener("click", event => {
+  if (event.target === appointmentModal) closeAppointmentModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !appointmentModal.hidden) closeAppointmentModal();
 });
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));

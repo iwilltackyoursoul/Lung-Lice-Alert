@@ -93,15 +93,22 @@
         <button class="back-button" data-go="home-screen" aria-label="Back to home">‹</button>
         <div><h2>Appointed Clinic</h2><p>We've found a location near you.</p></div>
       </header>
-      <img class="linda-store" src="./assets/linda-store.png" alt="Linda outside Linda's Lung Lice Removal Services">
-      <div class="linda-card">
+<div class="linda-card">
         <p class="eyebrow">YOUR APPOINTMENT DESTINATION</p>
         <h2 id="linda-title">Linda Lice Lung</h2>
         <p class="linda-subtitle">Owner &amp; Operator • Linda's Lung Lice Removal Services</p>
         <p>Linda and her team are ready to assist with your treatment inquiry.</p>
         <img class="linda-treatment" src="./assets/linda-treatment.png" alt="Linda demonstrating her lung lice removal service">
         <button class="big-button scan-button" id="appointment-request">Request an Appointment</button>
-        <p class="appointment-feedback" id="appointment-feedback" aria-live="polite"></p>
+        <div class="appointment-modal" id="appointment-modal" role="dialog" aria-modal="true" aria-labelledby="appointment-modal-title" aria-describedby="appointment-modal-message" hidden>
+          <div class="appointment-modal-card">
+            <div class="appointment-modal-check" aria-hidden="true">✓</div>
+            <h3 id="appointment-modal-title">Request submitted!</h3>
+            <p id="appointment-modal-message">Your request was sent. Linda’s team will reach out shortly.</p>
+            <p class="appointment-modal-note">Demo preview — no actual message is sent.</p>
+            <button class="big-button scan-button" id="appointment-modal-close" type="button">Done</button>
+          </div>
+        </div>
         <button class="text-button" data-go="home-screen">Back to main screen</button>
       </div>
     </section>

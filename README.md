@@ -2,6 +2,17 @@
 
 A progressive web app for Linda’s Lung Lice Removal Services, designed for installation from Safari on iPhone.
 
+## Publish with GitHub Pages (no coding tools required)
+
+1. Open your `lung-lice-alert` repository on GitHub.
+2. Choose **Add file → Upload files**.
+3. Upload everything inside this folder, including `index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `sw.js`, and the `assets` folder.
+4. Commit the upload to the `main` branch.
+5. Open **Settings → Pages**.
+6. Under **Build and deployment**, choose **Deploy from a branch**.
+7. Choose branch `main`, folder `/ (root)`, then **Save**.
+8. Wait a minute or two. GitHub will show your published website URL in the Pages section.
+
 ## Install on iPhone
 
 1. Open the published URL in Safari (not an in-app browser).
