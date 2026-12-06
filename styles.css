@@ -133,3 +133,42 @@ body {
   .linda-treatment { max-height: 22svh; }
   .big-button { min-height: 58px; padding: 12px; }
 }
+
+/* v1.5: camera, results and booking */
+.screen.active{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.result-screen.active{justify-content:flex-start}
+.result-screen>:first-child{margin-top:auto}
+.result-screen>:last-child{margin-bottom:auto}
+.camera-frame{border-radius:16px;flex:none}
+.oval{position:absolute;left:50%;top:48%;width:54%;height:66%;transform:translate(-50%,-50%);border:2px dashed #ffffffaa;border-radius:50%}
+.scan-line{opacity:0}.scanning .scan-line{opacity:1}
+.live-pill{border-radius:999px;background:#0009}.live-pill i{background:#ff4a5e}
+.scanning .live-pill i{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.camera-label{left:50%;bottom:12px;transform:translateX(-50%);max-width:calc(100% - 100px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.3px}
+.flip-button{top:12px;bottom:auto;right:12px;width:44px;height:44px;border-radius:50%;font-size:26px;display:grid;place-items:center;padding:0}
+.analyzing{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#171017d0;text-align:center}
+.analyzing span{font-size:13px;opacity:.85}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#fff;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.report{width:100%;margin:0 0 12px;background:#ffffff90;border:1px solid #fff;border-radius:14px;text-align:left;color:#60245a;text-shadow:none;overflow:hidden}
+.report div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:14px}
+.report div+div{border-top:1px solid #ffffffb0}
+.report dt{color:#8a4c7e}.report dd{margin:0;font-weight:bold;text-align:right}
+.steps-box{width:100%;text-align:left;background:#ffffff78;border:1px solid #ffffffa8;border-radius:12px;padding:12px 14px;color:#67275f;text-shadow:none;margin:0 0 12px}
+.steps-box h3{margin:0 0 6px;font-size:14px}.steps-box ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+.result-note{margin-bottom:16px}
+.booking{display:grid;gap:12px;margin-top:14px}
+.booking fieldset{border:0;padding:0;margin:0}
+.booking .f span,.booking legend{display:block;font-size:13px;font-weight:bold;color:#8a4c7e;margin-bottom:6px;padding:0}
+.booking select{width:100%;min-height:48px;border-radius:12px;border:1px solid #fff;background:#ffffffc0;color:#60245a;padding:0 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.chip span{display:block;padding:9px 13px;border-radius:999px;background:#ffffffb0;border:1px solid #fff;font-size:14px;color:#60245a;text-shadow:none}
+.chip input:checked+span{background:#bd20cf;color:#fff;border-color:#a728a7}
+.chip input:focus-visible+span{outline:3px solid #8e187f}
+.appt-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.appt-list li{display:flex;align-items:center;gap:10px;background:#ffffffa0;border:1px solid #fff;border-radius:12px;padding:10px 12px;color:#60245a}
+.appt-list .grow{flex:1;font-size:14px;line-height:1.35}.appt-list small{display:block;color:#8a4c7e}
+.appt-list button{border:0;background:#f5d8f2;color:#8e187f;font-weight:bold;border-radius:999px;padding:8px 12px;font-size:13px}
+.appointment-modal-note strong{letter-spacing:.04em}

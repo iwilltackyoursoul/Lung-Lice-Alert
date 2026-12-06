@@ -3,17 +3,24 @@ const screens = [...document.querySelectorAll(".screen")];
 let stream = null;
 let facingMode = "user";
 let scanTimer = null;
+let analysisTimer = null;
 const SCAN_DURATION = 15;
 let secondsLeft = SCAN_DURATION;
 let probability = Number(localStorage.getItem("lla-probability") ?? 50);
 
+const STAGES = [[0,"Calibrating scanner","Keep your face in the oval."],[4,"Reading breathing patterns","Breathe normally."],[8,"Checking for lung lice markers","This can take a few seconds."],[12,"Preparing your report","Almost done."]];
+let stageIndex = -1;
 function showScreen(id) {
   stopCamera();
+  if (id === "linda-screen") renderAppts();
   screens.forEach(s => s.classList.toggle("active", s.id === id));
   window.scrollTo(0, 0);
 }
 function stopCamera() {
   if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+  if (analysisTimer) { clearTimeout(analysisTimer); analysisTimer = null; }
+  $("analyzing").hidden = true;
+  $("scan-overlay").classList.remove("scanning");
   if (stream) { stream.getTracks().forEach(track => track.stop()); stream = null; }
   const video = $("camera");
   if (video) video.srcObject = null;
@@ -62,21 +69,48 @@ function beginScan() {
   if (!stream) return;
   secondsLeft = SCAN_DURATION;
   $("begin-countdown").disabled = true;
+  stageIndex = -1;
+  $("scan-overlay").classList.add("scanning");
   $("scan-status-title").textContent = "Scanning in progress";
   $("scan-status-copy").textContent = "Please wait while your scan completes.";
   $("countdown").textContent = secondsLeft;
   $("progress-fill").style.width = "0%";
+  updateStage();
   scanTimer = setInterval(() => {
     secondsLeft--;
     $("countdown").textContent = secondsLeft;
     $("progress-fill").style.width = ((SCAN_DURATION - secondsLeft) / SCAN_DURATION * 100) + "%";
-    if (secondsLeft <= 0) {
-      clearInterval(scanTimer); scanTimer = null;
-      const flagged = Math.random() * 100 < probability;
-      stopCamera();
-      showScreen(flagged ? "alert-screen" : "clear-screen");
-    }
+    updateStage();
+    if (secondsLeft <= 0) finishScan();
   }, 1000);
+}
+function updateStage() {
+  const elapsed = SCAN_DURATION - secondsLeft;
+  let idx = 0;
+  STAGES.forEach((s, i) => { if (elapsed >= s[0]) idx = i; });
+  if (idx === stageIndex) return;
+  stageIndex = idx;
+  $("stage-label").textContent = STAGES[idx][1];
+  $("scan-status-title").textContent = STAGES[idx][1];
+  $("scan-status-copy").textContent = STAGES[idx][2];
+}
+const fmtDate = (ts) => new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(ts));
+function finishScan() {
+  clearInterval(scanTimer); scanTimer = null;
+  const flagged = Math.random() * 100 < probability;
+  const delay = 1000 + Math.floor(Math.random() * 5001);
+  $("scan-overlay").classList.remove("scanning");
+  $("analyzing").hidden = false;
+  $("stage-label").textContent = "Analyzing";
+  $("scan-status-title").textContent = "Analyzing results";
+  $("scan-status-copy").textContent = "Please keep the app open.";
+  analysisTimer = setTimeout(() => {
+    analysisTimer = null;
+    const target = $(flagged ? "alert-screen" : "clear-screen");
+    target.querySelector(".report-ref").textContent = "LLA-" + Date.now().toString(36).toUpperCase().slice(-6);
+    target.querySelector(".report-date").textContent = fmtDate(Date.now());
+    showScreen(target.id);
+  }, delay);
 }
 document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => showScreen(btn.dataset.go)));
 $("start-scan").addEventListener("click", openScanner);
@@ -103,12 +137,44 @@ $("save-settings").addEventListener("click", () => {
   localStorage.setItem("lla-probability", String(probability));
   $("saved-message").textContent = `Saved! Positive flag probability is now ${probability}%.`;
 });
+const getAppts = () => { try { return JSON.parse(localStorage.getItem("lla-appts")) || []; } catch { return []; } };
+const saveAppts = (list) => { try { localStorage.setItem("lla-appts", JSON.stringify(list)); } catch {} };
+const fmtDay = (d) => new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" }).format(d);
+const chip = (name, value, label, req) => `<label class="chip"><input type="radio" name="${name}" value="${value}"${req ? " required" : ""}><span>${label}</span></label>`;
+function renderAppts() {
+  const days = [];
+  for (let i = 1; days.length < 6; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i);
+    if (d.getDay() % 6) days.push(d);
+  }
+  $("date-chips").innerHTML = days.map((d, i) => chip("date", d.toISOString().slice(0, 10), fmtDay(d), i === 0)).join("");
+  $("time-chips").innerHTML = ["9:00 AM", "10:30 AM", "1:00 PM", "3:30 PM"].map((s, i) => chip("slot", s, s, i === 0)).join("");
+  const appts = getAppts().sort((x, y) => x.ts - y.ts);
+  const list = $("appt-list");
+  list.innerHTML = "";
+  appts.forEach(a => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="grow"><strong></strong><small></small></span><button type="button">Cancel</button>';
+    li.querySelector("strong").textContent = a.service;
+    li.querySelector("small").textContent = `${a.when} · ${a.ref}`;
+    li.querySelector("button").addEventListener("click", () => { saveAppts(getAppts().filter(x => x.ref !== a.ref)); renderAppts(); });
+    list.appendChild(li);
+  });
+  $("appt-upcoming").hidden = appts.length === 0;
+}
 const appointmentModal = $("appointment-modal");
 const closeAppointmentModal = () => {
   appointmentModal.hidden = true;
-  $("appointment-request").focus();
+  renderAppts();
 };
-$("appointment-request").addEventListener("click", () => {
+$("appointment-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const f = new FormData(event.currentTarget);
+  const [y, m, d] = f.get("date").split("-").map(Number);
+  const day = new Date(y, m - 1, d);
+  const appt = { ref: "APT-" + String(Math.floor(Math.random() * 100000)).padStart(5, "0"), service: $("appt-service").value, when: `${fmtDay(day)}, ${f.get("slot")}`, ts: day.getTime() };
+  saveAppts([...getAppts(), appt]);
+  $("appointment-modal-ref").textContent = appt.ref;
   appointmentModal.hidden = false;
   $("appointment-modal-close").focus();
 });

@@ -47,12 +47,14 @@
           <button class="small-button" id="enable-camera">Enable Camera</button>
         </div>
         <div class="scan-overlay" id="scan-overlay" hidden>
+          <div class="oval"></div>
           <div class="scan-line"></div>
           <span class="live-pill"><i></i> LIVE</span>
           <span class="scan-corner top-left"></span><span class="scan-corner top-right"></span>
           <span class="scan-corner bottom-left"></span><span class="scan-corner bottom-right"></span>
-          <span class="camera-label">LLA • LIVE SCAN</span>
+          <span class="camera-label" id="stage-label">Ready</span>
         </div>
+        <div class="analyzing" id="analyzing" hidden><div class="spinner"></div><strong>Analyzing results…</strong><span>This can take a few seconds.</span></div>
         <button class="flip-button" id="flip-camera" aria-label="Switch camera" title="Switch front/back camera">↻</button>
       </div>
       <div class="scan-status">
@@ -72,6 +74,8 @@
       <p class="eyebrow">LUNG LICE ALERT • SCAN RESULT</p>
       <h2 id="alert-title">POSSIBLE EXPOSURE DETECTED</h2>
       <p class="result-message">Your scan has flagged a possible lung lice exposure. Schedule a treatment consultation with Linda’s Lung Lice Removal Services.</p>
+      <dl class="report"><div><dt>Report number</dt><dd class="report-ref">—</dd></div><div><dt>Date</dt><dd class="report-date">—</dd></div><div><dt>Screening</dt><dd>Camera scan, 15 seconds</dd></div></dl>
+      <div class="steps-box"><h3>Recommended next steps</h3><ul><li>Schedule a consultation with the clinic.</li><li>Limit close contact until you have been seen.</li><li>Seek urgent care if breathing becomes difficult.</li></ul></div>
       <div class="result-note">Scan results aren't always correct, and are not a medical diagnosis.</div>
       <button class="big-button treatment-button" id="schedule-alert">Schedule Treatment</button>
       <button class="text-button" data-go="home-screen">Return to home</button>
@@ -82,7 +86,9 @@
       <p class="eyebrow">LUNG LICE ALERT • SCAN RESULT</p>
       <h2 id="clear-title">NO EXPOSURE DETECTED</h2>
       <p class="result-message">This scan did not flag possible exposure.</p>
-      <div class="result-note">A clear result does not rule out exposure. It's best to check with a specilist.</div>
+      <dl class="report"><div><dt>Report number</dt><dd class="report-ref">—</dd></div><div><dt>Date</dt><dd class="report-date">—</dd></div><div><dt>Screening</dt><dd>Camera scan, 15 seconds</dd></div></dl>
+      <div class="steps-box"><h3>Recommended next steps</h3><ul><li>No action is needed right now.</li><li>Scan again if symptoms develop.</li><li>Book a visit if you remain concerned.</li></ul></div>
+      <div class="result-note">A clear result does not rule out exposure. It's best to check with a specialist.</div>
       <button class="big-button scan-button" id="scan-again">Scan Again</button>
       <button class="big-button treatment-button" id="schedule-clear">Schedule Treatment</button>
       <button class="text-button" data-go="home-screen">Return to home</button>
@@ -99,13 +105,19 @@
         <p class="linda-subtitle">Owner &amp; Operator • Linda's Lung Lice Removal Services</p>
         <p>Linda and her team are ready to assist with your treatment inquiry.</p>
         <img class="linda-treatment" src="./assets/linda-treatment.png" alt="Linda demonstrating her lung lice removal service">
-        <button class="big-button scan-button" id="appointment-request">Request an Appointment</button>
+        <div id="appt-upcoming" hidden><p class="eyebrow">UPCOMING APPOINTMENTS</p><ul class="appt-list" id="appt-list"></ul></div>
+        <form class="booking" id="appointment-form">
+          <label class="f"><span>Service</span><select id="appt-service"><option>Screening consultation</option><option>Treatment session</option><option>Follow-up visit</option></select></label>
+          <fieldset><legend>Date</legend><div class="chips" id="date-chips"></div></fieldset>
+          <fieldset><legend>Time</legend><div class="chips" id="time-chips"></div></fieldset>
+          <button class="big-button scan-button" id="appointment-request" type="submit">Request an Appointment</button>
+        </form>
         <div class="appointment-modal" id="appointment-modal" role="dialog" aria-modal="true" aria-labelledby="appointment-modal-title" aria-describedby="appointment-modal-message" hidden>
           <div class="appointment-modal-card">
             <div class="appointment-modal-check" aria-hidden="true">✓</div>
             <h3 id="appointment-modal-title">Request submitted!</h3>
             <p id="appointment-modal-message">Your request was sent. Linda’s team will reach out shortly.</p>
-            <p class="appointment-modal-note">You'll recive a notification once it's accepted.</p>
+            <p class="appointment-modal-note">Reference <strong id="appointment-modal-ref">APT-00000</strong><br>You'll receive a notification once it's accepted.</p>
             <button class="big-button scan-button" id="appointment-modal-close" type="button">Done</button>
           </div>
         </div>
